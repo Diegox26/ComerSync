@@ -1,4 +1,4 @@
-from mysql.connector import IntegrityError
+from pymysql.err import IntegrityError, MySQLError
 from app.database import obtener_conexion
 from app.validators.validador_cliente import validar_datos_cliente
 from app.models.cliente_modelo import ClienteModelo
@@ -33,15 +33,12 @@ class ClienteServicio:
             id_cli = ClienteModelo.insertar_cliente(cursor, datos_validados)
             conn.commit()
             
-            # Recuperar el cliente recién insertado
             cursor.execute("SELECT id_cliente, numero_documento, nombre_completo, correo, telefono, ciudad, fecha_registro FROM clientes WHERE id_cliente = %s", (id_cli,))
-            fila = cursor.fetchone()
-            columnas = [col[0] for col in cursor.description]
-            return dict(zip(columnas, fila))
+            return cursor.fetchone()
         except IntegrityError as e:
             if conn:
                 conn.rollback()
-            if e.errno == 1062:
+            if e.args[0] == 1062:
                 raise ValueError("Ya existe un cliente registrado con este número de documento o correo electrónico.")
             raise e
         except Exception as e:
@@ -53,3 +50,4 @@ class ClienteServicio:
                 cursor.close()
             if conn:
                 conn.close()
+

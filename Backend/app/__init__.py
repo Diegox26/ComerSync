@@ -26,7 +26,7 @@ def create_app(config_class=Config):
         db_status = "Desconectado"
         try:
             conn = obtener_conexion()
-            if conn and conn.is_connected():
+            if conn and conn.open:
                 cursor = conn.cursor()
                 cursor.execute("SELECT 1")
                 cursor.fetchone()

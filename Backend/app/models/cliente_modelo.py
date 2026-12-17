@@ -16,11 +16,7 @@ class ClienteModelo:
             ORDER BY id_cliente DESC
         """
         cursor.execute(query)
-        columnas = [col[0] for col in cursor.description]
-        resultados = []
-        for fila in cursor.fetchall():
-            resultados.append(dict(zip(columnas, fila)))
-        return resultados
+        return cursor.fetchall()
 
     @staticmethod
     def insertar_cliente(cursor, datos):
@@ -37,3 +33,4 @@ class ClienteModelo:
         )
         cursor.execute(query, valores)
         return cursor.lastrowid
+

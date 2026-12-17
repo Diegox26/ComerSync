@@ -21,11 +21,7 @@ class ProductoModelo:
             ORDER BY p.id_producto DESC
         """
         cursor.execute(query)
-        columnas = [col[0] for col in cursor.description]
-        resultados = []
-        for fila in cursor.fetchall():
-            resultados.append(dict(zip(columnas, fila)))
-        return resultados
+        return cursor.fetchall()
 
     @staticmethod
     def obtener_por_id(cursor, id_producto):
@@ -47,11 +43,7 @@ class ProductoModelo:
             WHERE p.id_producto = %s
         """
         cursor.execute(query, (id_producto,))
-        fila = cursor.fetchone()
-        if not fila:
-            return None
-        columnas = [col[0] for col in cursor.description]
-        return dict(zip(columnas, fila))
+        return cursor.fetchone()
 
     @staticmethod
     def insertar_producto(cursor, datos):
@@ -85,7 +77,6 @@ class ProductoModelo:
 
     @staticmethod
     def actualizar_producto_e_inventario(cursor, id_producto, datos):
-        # Actualizar campos de producto si están presentes
         campos_prod = []
         valores_prod = []
         for campo in ['codigo_sku', 'nombre', 'descripcion', 'precio']:
@@ -98,7 +89,6 @@ class ProductoModelo:
             query_prod = f"UPDATE productos SET {', '.join(campos_prod)} WHERE id_producto = %s"
             cursor.execute(query_prod, tuple(valores_prod))
 
-        # Actualizar campos de inventario si están presentes
         campos_inv = []
         valores_inv = []
         for campo in ['stock_actual', 'stock_minimo', 'ubicacion_bodega']:
@@ -115,8 +105,7 @@ class ProductoModelo:
 
     @staticmethod
     def eliminar_producto_e_inventario(cursor, id_producto):
-        # Primero eliminar en inventario para respetar ON DELETE RESTRICT / dependencias
         cursor.execute("DELETE FROM inventario WHERE id_producto = %s", (id_producto,))
-        # Luego eliminar en productos
         cursor.execute("DELETE FROM productos WHERE id_producto = %s", (id_producto,))
         return True
+

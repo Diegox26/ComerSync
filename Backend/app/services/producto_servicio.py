@@ -1,4 +1,4 @@
-from mysql.connector import IntegrityError
+from pymysql.err import IntegrityError, MySQLError
 from app.database import obtener_conexion
 from app.validators.validador_producto import validar_datos_producto
 from app.models.producto_modelo import ProductoModelo
@@ -45,7 +45,6 @@ class ProductoServicio:
             conn = obtener_conexion()
             cursor = conn.cursor()
             
-            # Inserción atómica en productos y luego inventario
             id_prod = ProductoModelo.insertar_producto(cursor, datos_validados)
             ProductoModelo.insertar_inventario(cursor, id_prod, datos_validados)
             
@@ -54,7 +53,7 @@ class ProductoServicio:
         except IntegrityError as e:
             if conn:
                 conn.rollback()
-            if e.errno == 1062:
+            if e.args[0] == 1062:
                 raise ValueError("Ya existe un producto registrado con este código SKU.")
             raise e
         except Exception as e:
@@ -76,7 +75,6 @@ class ProductoServicio:
             conn = obtener_conexion()
             cursor = conn.cursor()
             
-            # Verificar existencia previa
             existente = ProductoModelo.obtener_por_id(cursor, id_producto)
             if not existente:
                 return None
@@ -88,7 +86,7 @@ class ProductoServicio:
         except IntegrityError as e:
             if conn:
                 conn.rollback()
-            if e.errno == 1062:
+            if e.args[0] == 1062:
                 raise ValueError("El código SKU especificado ya pertenece a otro producto.")
             raise e
         except Exception as e:
@@ -125,3 +123,4 @@ class ProductoServicio:
                 cursor.close()
             if conn:
                 conn.close()
+

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComerSync</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+<aside class="sidebar">
+<div class="brand"><i class="fa-solid fa-boxes-stacked"></i><h2>ComerSync</h2></div>
+<nav class="nav-menu">
+<button class="nav-item active" data-tab="productos-tab"><i class="fa-solid fa-cube"></i> Productos</button>
+<button class="nav-item" data-tab="clientes-tab"><i class="fa-solid fa-users"></i> Clientes</button>
+</nav>
+<div class="sidebar-footer">
+<div id="health-indicator" class="health-badge offline"><span class="dot"></span><span id="health-text">Verificando...</span></div>
+</div>
+</aside>
+<main class="main-content">
+<header class="top-header">
+<div class="header-title">
+<h1 id="page-title">Productos e Inventario</h1>
+<p id="page-subtitle">Gestión de catálogo</p>
+</div>
+<div class="header-actions">
+<button id="btn-nuevo" class="btn btn-primary"><i class="fa-solid fa-plus"></i> <span id="btn-nuevo-text">Nuevo Producto</span></button>
+<button id="btn-refrescar" class="btn btn-outline" title="Actualizar"><i class="fa-solid fa-rotate-right"></i></button>
+</div>
+</header>
+<div id="toast-container" class="toast-container"></div>
+<section id="productos-tab" class="tab-content active">
+<div class="card">
+<div class="card-header flex-between">
+<h3>Catálogo General</h3>
+<div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="buscar-producto" placeholder="Buscar..."></div>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead><tr><th>ID</th><th>SKU</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Mín.</th><th>Bodega</th><th>Acciones</th></tr></thead>
+<tbody id="tbody-productos"></tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="clientes-tab" class="tab-content">
+<div class="card">
+<div class="card-header flex-between">
+<h3>Listado de Clientes</h3>
+<div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="buscar-cliente" placeholder="Buscar..."></div>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead><tr><th>ID</th><th>Documento</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Ciudad</th><th>Registro</th></tr></thead>
+<tbody id="tbody-clientes"></tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div id="modal-producto" class="modal">
+<div class="modal-content">
+<div class="modal-header"><h3 id="modal-producto-titulo">Nuevo Producto</h3><button class="modal-close" data-modal="modal-producto">&times;</button></div>
+<form id="form-producto">
+<input type="hidden" id="prod-id">
+<div class="form-grid">
+<div class="form-group" id="group-sku"><label>SKU *</label><input type="text" id="prod-sku" required></div>
+<div class="form-group"><label>Nombre *</label><input type="text" id="prod-nombre" required></div>
+<div class="form-group full-width"><label>Descripción</label><textarea id="prod-descripcion" rows="2"></textarea></div>
+<div class="form-group"><label>Precio *</label><input type="number" id="prod-precio" step="0.01" min="0.01" required></div>
+<div class="form-group"><label>Stock Actual *</label><input type="number" id="prod-stock" min="0" required></div>
+<div class="form-group"><label>Stock Mínimo *</label><input type="number" id="prod-minimo" min="0" value="5" required></div>
+<div class="form-group"><label>Bodega *</label><input type="text" id="prod-bodega" value="BOD-GEN" required></div>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-secondary" data-modal="modal-producto">Cancelar</button>
+<button type="submit" class="btn btn-primary">Guardar</button>
+</div>
+</form>
+</div>
+</div>
+<div id="modal-cliente" class="modal">
+<div class="modal-content">
+<div class="modal-header"><h3>Nuevo Cliente</h3><button class="modal-close" data-modal="modal-cliente">&times;</button></div>
+<form id="form-cliente">
+<div class="form-grid">
+<div class="form-group"><label>Documento *</label><input type="text" id="cli-doc" required></div>
+<div class="form-group"><label>Nombre Completo *</label><input type="text" id="cli-nombre" required></div>
+<div class="form-group"><label>Correo *</label><input type="email" id="cli-correo" required></div>
+<div class="form-group"><label>Teléfono</label><input type="text" id="cli-telefono"></div>
+<div class="form-group full-width"><label>Ciudad *</label><input type="text" id="cli-ciudad" value="Bogotá D.C." required></div>
+</div>
+<div class="modal-footer">
+<button type="button" class="btn btn-secondary" data-modal="modal-cliente">Cancelar</button>
+<button type="submit" class="btn btn-primary">Guardar</button>
+</div>
+</form>
+</div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
